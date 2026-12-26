@@ -51,7 +51,13 @@ function supportsWebGL() {
   }
 }
 
-export function StackViewer() {
+type StackViewerLabels = {
+  aria: string
+  dragHint: string
+  fallback: string
+}
+
+export function StackViewer({ labels }: { labels: StackViewerLabels }) {
   const ref = useRef<HTMLDivElement>(null)
   const [webgl, setWebgl] = useState<'checking' | 'ok' | 'none'>('checking')
   const [active, setActive] = useState(true)
@@ -93,12 +99,17 @@ export function StackViewer() {
     <div
       ref={ref}
       role="img"
-      aria-label="Sculpture 3D : quatre plaques superposées, de l’encre au cobalt, évoquant les couches d’une application web — interface, API, données et socle technique."
+      aria-label={labels.aria}
       className="relative h-[300px] w-full touch-pan-y select-none sm:h-[400px] lg:h-[470px]"
     >
       {webgl === 'ok' ? (
         <SceneErrorBoundary>
-          <StackScene active={active} reduced={reduced} draggable={draggable} />
+          <StackScene
+            active={active}
+            reduced={reduced}
+            draggable={draggable}
+            fallbackText={labels.fallback}
+          />
         </SceneErrorBoundary>
       ) : (
         <StaticStack />
@@ -107,7 +118,7 @@ export function StackViewer() {
       {webgl === 'ok' && draggable ? (
         <p className="pointer-events-none absolute right-6 top-10 hidden items-center gap-2 text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground sm:flex">
           <Rotate3d className="size-3.5" aria-hidden="true" />
-          Glissez pour pivoter
+          {labels.dragHint}
         </p>
       ) : null}
     </div>

@@ -1,27 +1,23 @@
-import { education, experiences } from '@/lib/content'
+import type { Dictionary } from '@/lib/content'
 import { Reveal } from '@/components/reveal'
 import { SectionHeading } from '@/components/section-heading'
 
-export function Parcours() {
+export function Parcours({ dict }: { dict: Dictionary['parcours'] }) {
   return (
     <section id="parcours" aria-labelledby="parcours-titre" className="bg-card py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div id="parcours-titre">
-          <SectionHeading
-            label="Parcours"
-            title="Expériences & formation"
-            description="Deux missions qui m’ont appris à livrer, maintenir et faire évoluer des applications web, en lien direct avec les utilisateurs."
-          />
+          <SectionHeading label={dict.label} title={dict.title} description={dict.description} />
         </div>
 
         <div className="mt-12 grid gap-14 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
           <div>
             <h3 className="text-[11px] font-medium uppercase tracking-[0.2em] text-primary">
-              Expériences
+              {dict.experiencesLabel}
             </h3>
 
             <ol className="mt-7 border-l border-foreground/15">
-              {experiences.map((experience, index) => (
+              {dict.experiences.map((experience, index) => (
                 <li key={`${experience.company}-${experience.role}`} className="relative pb-12 pl-7 last:pb-0 sm:pl-9">
                   <span
                     aria-hidden="true"
@@ -58,11 +54,11 @@ export function Parcours() {
 
           <div>
             <h3 className="text-[11px] font-medium uppercase tracking-[0.2em] text-primary">
-              Formation
+              {dict.educationLabel}
             </h3>
 
             <div className="mt-7 flex flex-col gap-4">
-              {education.map((item, index) => (
+              {dict.education.map((item, index) => (
                 <Reveal key={item.degree} delay={index * 100}>
                   <article className="rounded-3xl border border-border bg-background p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-foreground/25 hover:shadow-[0_24px_44px_-32px_rgba(16,17,20,0.4)] sm:p-7">
                     <p className="font-display text-sm font-semibold tracking-tight text-primary">

@@ -1,6 +1,4 @@
-import { techMarquee } from '@/lib/content'
-
-export function Marquee() {
+export function Marquee({ items }: { items: string[] }) {
   return (
     <div
       aria-hidden="true"
@@ -9,7 +7,7 @@ export function Marquee() {
       <div className="animate-marquee flex w-max">
         {[0, 1].map((copy) => (
           <ul key={copy} className="flex shrink-0 items-center">
-            {techMarquee.map((item) => (
+            {items.map((item) => (
               <li
                 key={`${copy}-${item}`}
                 className="flex items-center font-display text-lg font-medium tracking-tight sm:text-xl"

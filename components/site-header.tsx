@@ -2,9 +2,15 @@
 
 import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
-import { navItems, profile } from '@/lib/content'
+import { identity, type Dictionary } from '@/lib/content'
+import { SocialLinks } from '@/components/social-links'
 
-export function SiteHeader() {
+type SiteHeaderProps = {
+  dict: Dictionary['header']
+  externalSr: string
+}
+
+export function SiteHeader({ dict, externalSr }: SiteHeaderProps) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -39,17 +45,19 @@ export function SiteHeader() {
         <a
           href="#accueil"
           className="group flex items-center gap-2.5"
-          aria-label="Léomyre — retour en haut de page"
+          aria-label={dict.homeAria}
           onClick={() => setOpen(false)}
         >
           <span className="grid size-8 place-items-center rounded-[7px] bg-primary font-display text-base font-bold leading-none text-primary-foreground transition-transform duration-300 group-hover:-rotate-6">
             L
           </span>
-          <span className="font-display text-lg font-semibold tracking-tight">{profile.displayName}</span>
+          <span className="font-display text-lg font-semibold tracking-tight">
+            {identity.displayName}
+          </span>
         </a>
 
-        <nav aria-label="Navigation principale" className="hidden items-center gap-8 md:flex">
-          {navItems.slice(0, 3).map((item) => (
+        <nav aria-label={dict.primaryNavAria} className="hidden items-center gap-6 md:flex xl:gap-8">
+          {dict.items.slice(0, 3).map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -59,10 +67,19 @@ export function SiteHeader() {
             </a>
           ))}
           <a
+            href={dict.langSwitch.href}
+            hrefLang={dict.langSwitch.lang}
+            lang={dict.langSwitch.lang}
+            aria-label={dict.langSwitch.aria}
+            className="inline-flex h-9 min-w-10 items-center justify-center rounded-full border border-foreground/15 px-3 text-xs font-semibold uppercase tracking-[0.14em] text-foreground/80 transition-colors hover:border-foreground hover:text-foreground"
+          >
+            {dict.langSwitch.code}
+          </a>
+          <a
             href="#contact"
             className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-colors hover:bg-primary"
           >
-            Me contacter
+            {dict.contactCta}
           </a>
         </nav>
 
@@ -71,7 +88,7 @@ export function SiteHeader() {
           className="grid size-11 place-items-center rounded-full border border-foreground/15 text-foreground transition-colors hover:border-foreground md:hidden"
           aria-expanded={open}
           aria-controls="menu-mobile"
-          aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
+          aria-label={open ? dict.closeMenu : dict.openMenu}
           onClick={() => setOpen((value) => !value)}
         >
           {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
@@ -81,11 +98,11 @@ export function SiteHeader() {
       {open && (
         <nav
           id="menu-mobile"
-          aria-label="Navigation mobile"
+          aria-label={dict.mobileNavAria}
           className="border-t border-border bg-background md:hidden"
         >
           <ul className="mx-auto flex max-w-6xl flex-col px-5 py-3 sm:px-8">
-            {navItems.map((item, index) => (
+            {dict.items.map((item, index) => (
               <li key={item.href} className={index > 0 ? 'border-t border-border' : ''}>
                 <a
                   href={item.href}
@@ -100,13 +117,25 @@ export function SiteHeader() {
               </li>
             ))}
           </ul>
-          <div className="border-t border-border px-5 py-4 sm:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border px-5 py-4 sm:px-8">
             <a
-              href={`mailto:${profile.email}`}
+              href={`mailto:${identity.email}`}
               className="text-sm font-medium text-primary underline decoration-primary/30 underline-offset-4"
             >
-              {profile.email}
+              {identity.email}
             </a>
+            <div className="flex flex-wrap items-center gap-3">
+              <SocialLinks tone="light" newTabSr={externalSr} />
+              <a
+                href={dict.langSwitch.href}
+                hrefLang={dict.langSwitch.lang}
+                lang={dict.langSwitch.lang}
+                aria-label={dict.langSwitch.aria}
+                className="inline-flex h-10 min-w-12 items-center justify-center rounded-full border border-foreground/15 px-4 text-xs font-semibold uppercase tracking-[0.14em] text-foreground/80 transition-colors hover:border-foreground hover:text-foreground"
+              >
+                {dict.langSwitch.code}
+              </a>
+            </div>
           </div>
         </nav>
       )}

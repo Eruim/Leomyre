@@ -5,6 +5,12 @@ import { Check, Copy } from 'lucide-react'
 
 type Status = 'idle' | 'copied' | 'error'
 
+type CopyEmailLabels = {
+  idle: string
+  copied: string
+  error: string
+}
+
 async function writeToClipboard(text: string) {
   if (navigator.clipboard && window.isSecureContext) {
     try {
@@ -31,7 +37,7 @@ async function writeToClipboard(text: string) {
   }
 }
 
-export function CopyEmailButton({ email }: { email: string }) {
+export function CopyEmailButton({ email, labels }: { email: string; labels: CopyEmailLabels }) {
   const [status, setStatus] = useState<Status>('idle')
   const timeout = useRef<number | undefined>(undefined)
 
@@ -56,10 +62,10 @@ export function CopyEmailButton({ email }: { email: string }) {
         ) : (
           <Copy className="size-4" aria-hidden="true" />
         )}
-        {status === 'copied' ? 'Adresse copiée' : 'Copier l’adresse'}
+        {status === 'copied' ? labels.copied : labels.idle}
       </button>
       <span role="status" aria-live="polite" className="text-sm text-signal">
-        {status === 'error' ? 'Copie impossible : sélectionnez l’adresse e-mail ci-dessus.' : ''}
+        {status === 'error' ? labels.error : ''}
       </span>
     </div>
   )

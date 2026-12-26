@@ -16,6 +16,7 @@ type StackSceneProps = {
   active?: boolean
   reduced?: boolean
   draggable?: boolean
+  fallbackText?: string
 }
 
 const STACK_ROTATION: [number, number, number] = [0.15, -0.6, 0.04]
@@ -132,7 +133,12 @@ function StackModel({ reduced }: { reduced: boolean }) {
   )
 }
 
-export function StackScene({ active = true, reduced = false, draggable = true }: StackSceneProps) {
+export function StackScene({
+  active = true,
+  reduced = false,
+  draggable = true,
+  fallbackText,
+}: StackSceneProps) {
   return (
     <Canvas
       dpr={[1, 1.75]}
@@ -141,7 +147,7 @@ export function StackScene({ active = true, reduced = false, draggable = true }:
       frameloop={active ? 'always' : 'never'}
       fallback={
         <div className="grid h-full w-full place-items-center px-6 text-center text-sm text-muted-foreground">
-          Votre navigateur n’affiche pas la 3D. Les compétences et le parcours restent lisibles ci-dessous.
+          {fallbackText}
         </div>
       }
     >
