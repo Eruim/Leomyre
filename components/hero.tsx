@@ -9,7 +9,7 @@ export function Hero({ dict }: { dict: Dictionary['hero'] }) {
   return (
     <section id="accueil" className="relative overflow-hidden pb-16 pt-28 sm:pt-36 md:pb-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
           <div>
             <p
               className="intro flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground sm:text-xs"
@@ -20,7 +20,7 @@ export function Hero({ dict }: { dict: Dictionary['hero'] }) {
             </p>
 
             <h1
-              className="intro mt-6 font-display text-[clamp(2.9rem,8.4vw,6rem)] font-bold leading-[0.9] tracking-[-0.035em]"
+              className="intro mt-6 font-display text-[clamp(2.3rem,8.4vw,6rem)] font-bold leading-[0.9] tracking-[-0.035em] min-[345px]:text-[clamp(2.9rem,8.4vw,6rem)]"
               style={delay(80)}
             >
               <span className="block">{dict.titleTop}</span>
@@ -71,7 +71,7 @@ export function Hero({ dict }: { dict: Dictionary['hero'] }) {
             </div>
 
             <dl
-              className="intro mt-12 grid max-w-lg grid-cols-3 gap-5 border-t border-border pt-6"
+              className="intro mt-12 grid max-w-lg grid-cols-2 gap-5 border-t border-border pt-6 min-[345px]:grid-cols-3"
               style={delay(400)}
             >
               {dict.stats.map((stat) => (

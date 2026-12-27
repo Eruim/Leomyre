@@ -13,7 +13,7 @@ export function Profil({ dict, externalSr }: ProfilProps) {
   return (
     <section id="profil" aria-labelledby="profil-titre" className="py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div>
             <div id="profil-titre">
               <SectionHeading label={dict.label} title={dict.title} />
@@ -33,7 +33,7 @@ export function Profil({ dict, externalSr }: ProfilProps) {
               aria-label={dict.asideAria}
               className="rounded-3xl border border-border bg-card p-6 sm:p-8 lg:mt-16"
             >
-              <div className="flex items-center gap-4">
+              <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
                 {identity.photo ? (
                   <Image
                     src={identity.photo}
@@ -51,7 +51,7 @@ export function Profil({ dict, externalSr }: ProfilProps) {
                   </span>
                 )}
                 <div className="min-w-0">
-                  <p className="font-display text-lg font-semibold leading-tight tracking-tight">
+                  <p className="break-words font-display text-lg font-semibold leading-tight tracking-tight">
                     {identity.displayName} {identity.lastName}
                   </p>
                   <p className="mt-1 text-sm leading-snug text-muted-foreground">{dict.identityMeta}</p>

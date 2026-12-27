@@ -26,7 +26,9 @@ export type SocialLink = {
 }
 
 /* Renseigner ici les profils GitHub / LinkedIn pour les afficher dans le portfolio. */
-export const socials: SocialLink[] = []
+export const socials: SocialLink[] = [
+  { network: 'github', label: 'GitHub', href: 'https://github.com/Eruim' },
+]
 
 const fr = {
   role: 'Développeur Full Stack',
@@ -242,6 +244,20 @@ const fr = {
     cvDownload: 'Télécharger le CV',
     cvFormat: '(PDF)',
     socialsLabel: 'Réseaux',
+    form: {
+      title: 'Écrivez-moi',
+      hint: 'Un projet, une question, une opportunité ? Remplissez les champs ci-dessous : votre messagerie s’ouvrira avec le message prêt à envoyer.',
+      name: 'Votre nom',
+      email: 'Votre e-mail',
+      message: 'Votre message',
+      namePlaceholder: 'Prénom et nom',
+      emailPlaceholder: 'vous@exemple.com',
+      messagePlaceholder: 'Le contexte, les objectifs, les délais souhaités…',
+      submit: 'Préparer l’e-mail',
+      status: 'Ouverture de votre messagerie…',
+      note: 'Le message s’ouvre dans votre application de messagerie : relisez-le puis envoyez-le. Rien n’est transmis depuis ce site.',
+      subjectPrefix: 'Contact portfolio —',
+    },
   },
   footer: {
     built: 'Conçu et codé à Antananarivo.',
@@ -464,6 +480,20 @@ const en: Dictionary = {
     cvDownload: 'Download resume',
     cvFormat: '(PDF)',
     socialsLabel: 'Social',
+    form: {
+      title: 'Write to me',
+      hint: 'A project, a question, an opportunity? Fill in the fields below: your mail app will open with the message ready to send.',
+      name: 'Your name',
+      email: 'Your email',
+      message: 'Your message',
+      namePlaceholder: 'First and last name',
+      emailPlaceholder: 'you@example.com',
+      messagePlaceholder: 'Context, goals, preferred timeline…',
+      submit: 'Compose the email',
+      status: 'Opening your mail app…',
+      note: 'The message opens in your mail app: review it, then send it. Nothing is submitted from this site.',
+      subjectPrefix: 'Portfolio enquiry —',
+    },
   },
   footer: {
     built: 'Designed and built in Antananarivo.',

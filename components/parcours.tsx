@@ -10,7 +10,7 @@ export function Parcours({ dict }: { dict: Dictionary['parcours'] }) {
           <SectionHeading label={dict.label} title={dict.title} description={dict.description} />
         </div>
 
-        <div className="mt-12 grid gap-14 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+        <div className="mt-12 grid grid-cols-1 gap-14 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
           <div>
             <h3 className="text-[11px] font-medium uppercase tracking-[0.2em] text-primary">
               {dict.experiencesLabel}
